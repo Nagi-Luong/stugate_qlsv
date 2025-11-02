@@ -5,12 +5,15 @@ const {
   getDashboardSinhVien,
   getDashboardGiangVien,
   getDashboardQuanLy,
-
 } = require('../controllers/homeController');
+const { getTimetable } = require('../controllers/timetableController');
 
-// trùng với đường dẫn authController dùng
+// Dashboard routes
 router.get('/sv/trangchu', getDashboardSinhVien);
 router.get('/gv/trangchu', getDashboardGiangVien);
 router.get('/ql/trangchu', getDashboardQuanLy);
+
+// Timetable route
+router.get('/sv/tkb', getTimetable);
 
 module.exports = router;

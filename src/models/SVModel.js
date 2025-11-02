@@ -22,10 +22,8 @@ async function getTimetable(maSV) {
     JOIN LichHoc lich ON loph.maLichHoc = lich.maLichHoc
     JOIN MonHoc mh ON loph.maMH = mh.maMH
     JOIN GiangVien gv ON loph.maGV = gv.maGV
-    WHERE dkh.maSV = 'sv001'
-    ORDER BY lich.thuTrongTuan, lich.tietHoc;
-  
-
+    WHERE dkh.maSV = ?
+    ORDER BY lich.thuTrongTuan, lich.tietHoc
   `;
   const [rows] = await db.query(query, [maSV]);
   console.log("🧩 Timetable data từ DB:", rows);
