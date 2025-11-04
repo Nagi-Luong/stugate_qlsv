@@ -31,3 +31,6 @@
     WHERE dkh.maSV = 'sv001'
     ORDER BY lich.thuTrongTuan, lich.tietHoc;
   
+
+
+  SELECT * from sinhvien

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thông tin cá nhân - STUGATE</title>
+  <link rel="stylesheet" href="/css/sv_info.css" />
+  <link rel="stylesheet" href="/css/dashboard_sv.css">
+	
+	
+	
+</head>
+<body>
+  <header>
+    <img src="/images/logo.png" alt="Logo hệ thống" id="logo_navbar">
+    <h2>STUGATE</h2>
+    <div class="tt">
+     <h4 id="sv_hoTen"><%= user.name %></h4>
+      <form action="/logout" method ="get">
+        <button type="submit" id="logout_button" >Đăng xuất</button>
+      </form>
+      
+    </div>
+  </header>
+  <section class="warp">
+   <nav>
+        <ul class="menu">
+
+          <li>
+            <img src="/images/home_icon.png" alt="home_icon">
+            <a href="/sv/trangchu">Trang chủ</a>
+          </li>
+
+          <li>
+            <img src="/images/notion_icon.png" alt="home_icon">
+            <a href="">Thông báo từ nhà trường</a>
+          </li>
+
+          <li>
+            <img src="/images/private_infor_icon.png" alt="home_icon">
+            <a href="/sv/info">Thông tin cá nhân</a>
+          </li>
+
+          <li>
+            <img src="/images/tkb_icon.png" alt="home_icon">
+            <a href="/sv/tkb">Thời khóa biểu</a>
+          </li>
+
+          <li>
+            <img src="/images/diem_icon.png" alt="home_icon">
+            <a href="">Điểm</a>
+          </li>
+
+          <li>
+            <img src="/images/dslh_icon.png" alt="home_icon">
+            <a href="">Danh sách lớp học trực tuyến</a>
+          </li>
+
+          <li>
+            <img src="/images/htt_icon.png" alt="home_icon">
+            <a href="">Học trực tuyến</a>
+          </li>
+
+        </ul>
+    </nav>
+
+    <div class="content">
+      <!-- THÔNG TIN HIỂN THỊ -->
+      <div class="info-card">
+        <h3>Thông tin cá nhân</h3>
+        <div class="info-grid">
+          <!-- Họ tên -->
+          <div class="info-item full-width">
+            <label>Họ và tên:</label>
+            <p id="hoTen"><%= sinhVien.hoTen %></p>
+          </div>
+
+          <!-- Mã sinh viên -->
+          <div class="info-item full-width">
+            <label>Mã sinh viên:</label>
+            <p id="maSV"><%= sinhVien.maSV %></p>
+          </div>
+
+          <!-- MẬT KHẨU - HÀNG RIÊNG -->
+          <div class="info-item full-width password-row">
+            <label>Mật khẩu:</label>
+            <div class="password-display">
+              <span id="password-display">••••••••</span>
+              <button type="button" id="btn-view-password" class="action-btn">Xem</button>
+              <button type="button" id="btn-change-password" class="action-btn change">Đổi</button>
+            </div>
+          </div>
+
+          <!-- SĐT + EMAIL -->
+          <div class="info-item">
+            <label>Số điện thoại:</label>
+            <p id="sdt"><%= sinhVien.soDienThoai || "Chưa cập nhật" %></p>
+          </div>
+          <div class="info-item">
+            <label>Email:</label>
+            <p id="email"><%= sinhVien.email %></p>
+          </div>
+
+          <!-- ĐỊA CHỈ -->
+          <div class="info-item full-width">
+            <label>Địa chỉ thường trú:</label>
+            <p id="diaChi"><%= sinhVien.diaChi || "Chưa cập nhật" %></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM CẬP NHẬT -->
+      <div class="info-card">
+        <h3>Cập nhật thông tin</h3>
+        <form class="update-form" id="form-update-info">
+          <div class="form-group">
+            <label>Số điện thoại:</label>
+            <input type="text" name="sdt" id="input-sdt" value="<%= sinhVien.soDienThoai || '' %>" placeholder="Nhập số điện thoại (10 số, bắt đầu bằng 0)" />
+            <small id="sdt-error" style="color: red; display: none;"></small>
+          </div>
+          <div class="form-group">
+            <label>Địa chỉ thường trú:</label>
+            <input type="text" name="diaChi" id="input-diaChi" value="<%= sinhVien.diaChi || '' %>" placeholder="Nhập địa chỉ" />
+          </div>
+          <button type="submit" class="save-btn">Lưu thay đổi</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL XEM MẬT KHẨU -->
+  <div id="modal-view-password" class="modal">
+    <div class="modal-content">
+      <h3>Xác minh danh tính</h3>
+      <p>Nhập mật khẩu hiện tại để xem:</p>
+      <input type="password" id="input-verify-password" placeholder="Mật khẩu hiện tại" />
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel-view" class="btn-secondary">Hủy</button>
+        <button type="button" id="btn-confirm-view" class="btn-primary">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL XÁC THỰC KHI CẬP NHẬT THÔNG TIN -->
+  <div id="modal-update-verify" class="modal">
+    <div class="modal-content">
+      <h3>Xác minh danh tính</h3>
+      <p>Nhập mật khẩu để xác thực cập nhật thông tin:</p>
+      <input type="password" id="input-update-password" placeholder="Mật khẩu hiện tại" />
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel-update" class="btn-secondary">Hủy</button>
+        <button type="button" id="btn-confirm-update" class="btn-primary">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/sv_info.js"></script>
+</body>
+</html>

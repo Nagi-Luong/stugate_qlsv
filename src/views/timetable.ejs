@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <title>Thời khóa biểu</title>
   <link rel="stylesheet" href="/css/timetable.css">
+  <link rel="stylesheet" href="/css/dashboard_sv.css">
 
 </head>
 <body>
@@ -26,7 +27,7 @@
 
           <li>
             <img src="/images/home_icon.png" alt="home_icon">
-            <a href="">Trang chủ</a>
+            <a href="/sv/trangchu">Trang chủ</a>
           </li>
 
           <li>
@@ -36,7 +37,7 @@
 
           <li>
             <img src="/images/private_infor_icon.png" alt="home_icon">
-            <a href="">Thông tin cá nhân</a>
+            <a href="/sv/info">Thông tin cá nhân</a>
           </li>
 
           <li>
@@ -73,28 +74,42 @@
             </tr>
         </thead>
         <tbody id="timetable-body">
-          <% if (Object.keys(groupedData).length > 0) { %>
-            <% Object.keys(groupedData).forEach(thu => { %>
+          <% if (typeof groupedData !== 'undefined' && Object.keys(groupedData).length > 0) { %>
+            <% 
+              // Days of week: 2=Monday, 3=Tuesday, ..., 7=Saturday, 8=Sunday
+              const dayNames = { 2: 'Thứ 2', 3: 'Thứ 3', 4: 'Thứ 4', 5: 'Thứ 5', 6: 'Thứ 6', 7: 'Thứ 7', 8: 'Chủ nhật' };
+              const daysOrder = [2, 3, 4, 5, 6, 7, 8];
+            %>
+            <% daysOrder.forEach(thu => { 
+              const dayData = groupedData[thu] || { sang: [], chieu: [], toi: [] };
+              const dateStr = (typeof weekDates !== 'undefined' && weekDates[thu]) ? weekDates[thu] : '-';
+            %>
               <tr>
-                <td>Thứ <%= thu %></td>
-                <td>-</td>
+                <td><%= dayNames[thu] || 'Thứ ' + thu %></td>
+                <td><%= dateStr %></td>
                 <td>
-                  <% if (groupedData[thu].sang.length > 0) { %>
-                    <%= groupedData[thu].sang.join('<br>') %>
+                  <% if (dayData.sang && dayData.sang.length > 0) { %>
+                    <% dayData.sang.forEach(item => { %>
+                      <div class="slot"><%- item %></div>
+                    <% }) %>
                   <% } else { %>
                     -
                   <% } %>
                 </td>
                 <td>
-                  <% if (groupedData[thu].chieu.length > 0) { %>
-                    <%= groupedData[thu].chieu.join('<br>') %>
+                  <% if (dayData.chieu && dayData.chieu.length > 0) { %>
+                    <% dayData.chieu.forEach(item => { %>
+                      <div class="slot"><%- item %></div>
+                    <% }) %>
                   <% } else { %>
                     -
                   <% } %>
                 </td>
                 <td>
-                  <% if (groupedData[thu].toi.length > 0) { %>
-                    <%= groupedData[thu].toi.join('<br>') %>
+                  <% if (dayData.toi && dayData.toi.length > 0) { %>
+                    <% dayData.toi.forEach(item => { %>
+                      <div class="slot"><%- item %></div>
+                    <% }) %>
                   <% } else { %>
                     -
                   <% } %>
@@ -103,7 +118,7 @@
             <% }) %>
           <% } else { %>
             <tr>
-              <td colspan="5">Không có dữ liệu thời khóa biểu.</td>
+              <td colspan="5" style="text-align: center; padding: 20px;">Không có dữ liệu thời khóa biểu.</td>
             </tr>
           <% } %>
         </tbody>
