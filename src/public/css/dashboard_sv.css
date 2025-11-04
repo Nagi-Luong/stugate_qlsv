@@ -85,3 +85,8 @@ nav{
 .menu li:hover{
     background-color:gold ;
 }
+.menu li.active {
+    background-color: grey; /* khi click vào */
+    color: white;
+  }
+
