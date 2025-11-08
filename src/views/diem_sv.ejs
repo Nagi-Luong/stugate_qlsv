@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tra Cứu Điểm - StuGate</title>
+  <link rel="stylesheet" href="/css/dashboard_sv.css">
+  <style>
+    /* CSS cho bảng điểm mới */
+    main.content { padding: 0; background-color: #fff; }
+    table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      font-size: 0.9rem; 
+      /* SỬA LỖI 1: Chỉ định font Arial để sửa lỗi vỡ chữ "ổ" */
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    th, td { padding: 14px 10px; text-align: left; border-bottom: 1px solid #eee; }
+    th { 
+      background-color: #f7f7f7; 
+      color: #333; 
+      font-weight: 600;
+      border-top: 1px solid #ddd;
+      border-bottom: 2px solid #ddd;
+    }
+    th:nth-child(1), td:nth-child(1) { width: 5%; text-align: center; }
+    th:nth-child(4), td:nth-child(4) { width: 8%; text-align: center; }
+    th:nth-child(5), td:nth-child(5),
+    th:nth-child(6), td:nth-child(6) { width: 12%; text-align: center; }
+    th:nth-child(7), td:nth-child(7) { width: 8%; text-align: center; }
+    .diem-pass { color: #28a745; font-weight: bold; }
+    .diem-fail { color: #dc3545; font-weight: bold; }
+    .no-data { text-align: center; padding: 20px; color: #666; }
+    
+    tfoot td { 
+      font-weight: 600;
+      color: #333;
+      background-color: #f7f7f7; 
+      border-top: 2px solid #ddd; 
+      /* SỬA LỖI 2: Giảm padding trái/phải từ 10px xuống 5px */
+      padding: 15px 5px; 
+    }
+    
+    tfoot td:nth-child(2) {
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="/images/logo.png" alt="Logo StuGate" id="logo_navbar">
+    <h2>STUGATE</h2>
+    <div class="tt">
+      <h4 id="sv_hoTen"><%= user.name %></h4>
+      <form action="/logout" method="get">
+        <button type="submit" id="logout_button">Đăng Xuất</button>
+      </form>
+    </div>
+  </header>
+
+  <section>
+    <nav>
+      <ul class="menu">
+          <li><img src="/images/home_icon.png" alt="home_icon"><a href="/sv/trangchu">Trang chủ</a></li>
+          <li><img src="/images/notion_icon.png" alt="home_icon"><a href="/sv/thongbao">Thông báo từ nhà trường</a></li>
+          <li><img src="/images/private_infor_icon.png" alt="home_icon"><a href="/sv/thongtin">Thông tin cá nhân</a></li>
+          <li><img src="/images/tkb_icon.png" alt="home_icon"><a href="/sv/tkb">Thời khóa biểu</a></li>
+          <li class="active"><img src="/images/diem_icon.png" alt="home_icon"><a href="/sv/diem">Điểm</a></li>
+          <li><img src="/images/dslh_icon.png" alt="home_icon"><a href="/sv/dslh">Danh sách lớp học</a></li>
+          <li><img src="/images/htt_icon.png" alt="home_icon"><a href="/sv/hoctructuyen">Học trực tuyến</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+      <% 
+        let tongSoTinChi = 0; 
+        function getXepLoai(diem) {
+          if (diem == null) return 'N/A';
+          diem = parseFloat(diem);
+          if (diem >= 8.5) return 'A';
+          if (diem >= 7.0) return 'B';
+          if (diem >= 5.5) return 'C';
+          if (diem >= 4.0) return 'D';
+          return 'F';
+        }
+      %>
+      <table>
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Mã môn học</th>
+            <th>Tên môn học</th>
+            <th>Số tín chỉ</th>
+            <th>Điểm thành phần</th>
+            <th>Điểm thi</th>
+            <th>Xếp loại</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (diem && diem.length > 0) { %>
+            <% diem.forEach(function(item, index) { %>
+              <% 
+                if (item.soTinChi != null) {
+                  tongSoTinChi += parseFloat(item.soTinChi); 
+                }
+              %>
+              <tr>
+                <td><%= index + 1 %></td>
+                <td><%= item.maMH || 'N/A' %></td>
+                <td><%= item.tenMH || 'N/A' %></td>
+                <td><%= item.soTinChi || 'N/A' %></td>
+                <td>
+                  <%= (item.diemThanhPhan != null) ? parseFloat(item.diemThanhPhan).toFixed(2) : '-' %>
+                </td>
+                <td>
+                  <%= (item.diemCuoiKy != null) ? parseFloat(item.diemCuoiKy).toFixed(2) : '-' %>
+                </td>
+                <td class="<% if (item.diemTongKet >= 4.0) { %>diem-pass<% } else { %>diem-fail<% } %>">
+                  <%= getXepLoai(item.diemTongKet) %>
+                </td>
+              </tr>
+            <% }); %>
+          <% } else { %>
+            <tr><td colspan="7" class="no-data">Chưa có dữ liệu điểm số.</td></tr>
+          <% } %>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3" align ="left" style="margin-left:10px;">
+                   <p align ="left"> Tổng số tín chỉ: <%= tongSoTinChi %>
+                </td>
+                
+                <td colspan="5" align ="center">
+                    <strong>GPA:</strong> 
+                    <% if (sinhVien && sinhVien.diemGPA) { %>
+                        <%= parseFloat(sinhVien.diemGPA).toFixed(2) %>
+                    <% } else { %>
+                        N/A
+                    <% } %>
+                </td>
+            </tr>
+        </tfoot>
+      </table>
+    </main>
+  </section>
+</body>
+</html>

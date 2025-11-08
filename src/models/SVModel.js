@@ -80,5 +80,95 @@ async function verifyPassword(maSV, password) {
     return false;
   }
 }
+// SỬA LỖI 2: Cập nhật SQL để lấy Mã Môn Học và Số Tín Chỉ
+async function getDiem(maSV) {
+    const query = `
+        SELECT 
+            mh.maMH,
+            mh.tenMH,
+            mh.soTinChi,
+            d.diemThanhPhan, 
+            d.diemCuoiKy, 
+            d.diemTongKet,
+            lh.maLop,
+            lh.tenLop
+        FROM Diem d
+        JOIN DangKyHoc dkh ON d.maSV = dkh.maSV AND d.maLop = dkh.maLop
+        JOIN LopHoc lh ON dkh.maLop = lh.maLop
+        JOIN MonHoc mh ON lh.maMH = mh.maMH
+        WHERE d.maSV = ?
+    `;
+    const [rows] = await db.query(query, [maSV]);
+    return rows;
+}
+// Thêm 2 hàm này vào src/models/SVModel.js
 
-module.exports = { findByID, getTimetable, updateInfo, verifyPassword };
+// 1. Hàm lấy các lớp SV đã đăng ký (cho Trang 1)
+async function getEnrolledClasses(maSV) {
+  const query = `
+    SELECT lh.maLop, lh.tenLop, mh.tenMH
+    FROM DangKyHoc dkh
+    JOIN LopHoc lh ON dkh.maLop = lh.maLop
+    JOIN MonHoc mh ON lh.maMH = mh.maMH
+    WHERE dkh.maSV = ?
+  `;
+  const [rows] = await db.query(query, [maSV]);
+  return rows;
+}
+
+// 2. Hàm lấy tài liệu cho 1 lớp (cho Trang 2)
+async function getDocumentsForClass(maLop) {
+  const query = `
+    SELECT tenFile, duongDan, ngayTaiLen 
+    FROM TaiLieu 
+    WHERE maLop = ? 
+    ORDER BY ngayTaiLen DESC
+  `;
+  const [rows] = await db.query(query, [maLop]);
+  return rows;
+}
+// Thêm 2 hàm này vào src/models/SVModel.js
+
+// 1. Hàm lấy các lớp SV đã đăng ký (cho Wireframe 20)
+async function getEnrolledClasses(maSV) {
+  const query = `
+    SELECT lh.maLop, lh.tenLop, mh.tenMH
+    FROM DangKyHoc dkh
+    JOIN LopHoc lh ON dkh.maLop = lh.maLop
+    JOIN MonHoc mh ON lh.maMH = mh.maMH
+    WHERE dkh.maSV = ?
+  `;
+  const [rows] = await db.query(query, [maSV]);
+  return rows;
+}
+
+// 2. Hàm lấy tài liệu cho 1 lớp (cho Wireframe 21)
+async function getDocumentsForClass(maLop) {
+  const query = `
+    SELECT tenFile, duongDan, ngayTaiLen 
+    FROM TaiLieu 
+    WHERE maLop = ? 
+    ORDER BY ngayTaiLen DESC
+  `;
+  const [rows] = await db.query(query, [maLop]);
+  return rows;
+}
+// HÀM MỚI: Lấy thông báo cho sinh viên
+async function getNotifications(maSV) {
+  const query = `
+    SELECT 
+      tb.tieuDe, 
+      tb.noiDung, 
+      tb.ngayGui, 
+      lh.tenLop
+    FROM ThongBao tb
+    JOIN LopHoc lh ON tb.maLop = lh.maLop
+    JOIN DangKyHoc dkh ON lh.maLop = dkh.maLop
+    WHERE dkh.maSV = ?
+    ORDER BY tb.ngayGui DESC
+  `;
+  const [rows] = await db.query(query, [maSV]);
+  return rows;
+}
+
+module.exports = { findByID, getTimetable, updateInfo, verifyPassword,getDiem };
