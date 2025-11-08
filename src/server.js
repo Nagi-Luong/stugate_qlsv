@@ -13,7 +13,8 @@ const loginRouter = require('./routes/login');
 const dashboardRoutes = require('./routes/dashboard');
 const session = require('express-session');
 const authRoutes = require('./routes/logout');
-const timeTableRouter = require('./routes/timetableRoute')
+const timeTableRouter = require('./routes/timetableRoute');
+const svInfoRouter = require('./routes/svInfoRoute');
 // Middleware parse body
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -37,8 +38,8 @@ app.use(express.static('public'));
 app.use('/', loginRouter);
 app.use('/', dashboardRoutes);
 app.use('/', authRoutes);
-
-app.use('/',timeTableRouter)
+app.use('/', timeTableRouter);
+app.use('/', svInfoRouter);
 
 app.listen(port, hostname, () => {
   console.log(`Example app listening on http://${hostname}:${port}`);
