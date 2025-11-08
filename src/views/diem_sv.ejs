@@ -6,8 +6,23 @@
   <title>Tra Cứu Điểm - StuGate</title>
   <link rel="stylesheet" href="/css/dashboard_sv.css">
   <style>
-    /* CSS cho bảng điểm mới */
-    main.content { padding: 0; background-color: #fff; }
+   
+    section{
+        display: flex;
+    }
+   main{
+    width: 100%;
+   }
+    main.content { main.content {
+    
+  flex: 1;
+  background-color: #fff;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* đảm bảo bảng nằm trên cùng */
+} }
     table { 
       width: 100%; 
       border-collapse: collapse; 
@@ -66,7 +81,7 @@
           <li><img src="/images/private_infor_icon.png" alt="home_icon"><a href="/sv/thongtin">Thông tin cá nhân</a></li>
           <li><img src="/images/tkb_icon.png" alt="home_icon"><a href="/sv/tkb">Thời khóa biểu</a></li>
           <li class="active"><img src="/images/diem_icon.png" alt="home_icon"><a href="/sv/diem">Điểm</a></li>
-          <li><img src="/images/dslh_icon.png" alt="home_icon"><a href="/sv/dslh">Danh sách lớp học</a></li>
+          <li><img src="/images/dslh_icon.png" alt="home_icon"><a href="/sv/danhsachlophoc">Danh sách lớp học</a></li>
           <li><img src="/images/htt_icon.png" alt="home_icon"><a href="/sv/hoctructuyen">Học trực tuyến</a></li>
         </ul>
     </nav>

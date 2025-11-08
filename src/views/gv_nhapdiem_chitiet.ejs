@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Nhập điểm - StuGate</title>
+  <link rel="stylesheet" href="/css/dashboard_sv.css">
+  <style>
+    main.content { padding: 0; background: #fff; }
+    .content-header {
+      background-color: #f7f7f7; color: #333; padding: 15px 20px;
+      font-size: 1.1rem; font-weight: 600;
+      border-bottom: 1px solid #ddd;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 12px 8px; text-align: left; border-bottom: 1px solid #eee; }
+    th { background-color: #00695c; color: white; }
+    th:first-child, td:first-child { width: 5%; text-align: center; }
+    th:nth-child(2), td:nth-child(2) { width: 20%; }
+    th:nth-child(3), td:nth-child(3) { width: 30%; }
+    
+    /* CSS cho ô nhập điểm */
+    .grade-input {
+      width: 70px; /* Giảm kích thước ô input */
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      text-align: center;
+    }
+    .btn-save {
+      padding: 12px 25px; background-color: #00695c; color: white;
+      border: none; border-radius: 5px; cursor: pointer;
+      font-size: 1rem; margin: 20px;
+    }
+    .btn-save:hover { background-color: #004d40; }
+    .message {
+      padding: 15px 20px; background-color: #28a745; border: 1px solid #1e7e34;
+      color: #fff; border-radius: 5px; margin: 10px 20px; font-weight: 600;
+      opacity: 1; transition: opacity 0.5s ease-out;
+    }
+    .message.fade-out { opacity: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="/images/logo.png" alt="Logo hệ thống" id="logo_navbar">
+    <h2>STUGATE</h2>
+    <div class="tt">
+      <h4 id="sv_hoTen"><%= giangVien.hoTen %></h4>
+      <form action="/logout" method="get">
+        <button type="submit" id="logout_button">Đăng xuất</button>
+      </form>
+    </div>
+  </header>
+
+  <section>
+    <nav>
+        <ul class="menu">
+          <li><img src="/images/home_icon.png" alt="home_icon"><a href="/gv/trangchu">Trang chủ</a></li>
+          <li><img src="/images/lhct_icon.png" alt="home_icon"><a href="/gv/lophoc">Lớp học của tôi</a></li>
+          <li class="active"><img src="/images/nd_icon.png" alt="home_icon"><a href="/gv/nhapdiem">Nhập điểm</a></li>
+          <li><img src="/images/qltl_icon.png" alt="home_icon"><a href="/gv/tailieu">Quản lý tài liệu</a></li>
+          <li><img src="/images/gtt_icon.png" alt="home_icon"><a href="/gv/thongbao">Gửi thông báo</a></li>
+          <li><img src="/images/thongke_icon.png" alt="home_icon"><a href="/gv/thongke">Thống kê</a></li>
+        </ul>
+    </nav>
+    
+    <main class="content">
+      <div class="content-header">
+        Nhập điểm cho mã lớp: "<%= lopHoc.maLop %>"
+      </div>
+      
+      <% if (message) { %>
+        <div class="message"><%= message %></div>
+      <% } %>
+
+      <form action="/gv/nhapdiem/<%= lopHoc.maLop %>" method="POST">
+        <table>
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Mã sinh viên</th>
+              <th>Họ và tên</th>
+              <th>Điểm thành phần</th>
+              <th>Điểm cuối kì</th>
+              <th>Điểm tổng kết</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (students && students.length > 0) { %>
+              <% students.forEach((sv, index) => { %>
+                <tr>
+                  <td><%= index + 1 %></td>
+                  <td><%= sv.maSV %></td>
+                  <td><%= sv.hoTen %></td>
+                  <td>
+                    <input 
+                      type="number" step="0.1" min="0" max="10"
+                      class="grade-input"
+                      name="grades[<%= sv.maSV %>][diemThanhPhan]" 
+                      value="<%= (sv.diemThanhPhan != null) ? sv.diemThanhPhan : '' %>"
+                    >
+                  </td>
+                  <td>
+                    <input 
+                      type="number" step="0.1" min="0" max="10"
+                      class="grade-input"
+                      name="grades[<%= sv.maSV %>][diemCuoiKy]" 
+                      value="<%= (sv.diemCuoiKy != null) ? sv.diemCuoiKy : '' %>"
+                    >
+                  </td>
+                  <td>
+                    <input 
+                      type="number" step="0.1" min="0" max="10"
+                      class="grade-input"
+                      name="grades[<%= sv.maSV %>][diemTongKet]" 
+                      value="<%= (sv.diemTongKet != null) ? sv.diemTongKet : '' %>"
+                    >
+                  </td>
+                </tr>
+              <% }); %>
+            <% } else { %>
+              <tr>
+                <td colspan="6" style="text-align: center; padding: 20px;">Lớp này chưa có sinh viên.</td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+        
+        <% if (students && students.length > 0) { %>
+          <button type="submit" class="btn-save">Lưu điểm</button>
+        <% } %>
+      </form>
+    </main>
+  </section>
+
+  <script>
+    const messageBox = document.querySelector('.message');
+    if (messageBox) {
+      setTimeout(() => {
+        messageBox.classList.add('fade-out');
+        setTimeout(() => {
+          messageBox.remove();
+        }, 500);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>

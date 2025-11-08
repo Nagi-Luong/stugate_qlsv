@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Soạn thông báo - StuGate</title>
+  <link rel="stylesheet" href="/css/dashboard_sv.css">
+  <style>
+    main.content { padding: 0; background: #fff; }
+    .content-header {
+      background-color: #00695c;
+      color: white;
+      padding: 15px 20px;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .form-container {
+      padding: 20px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+      font-family: Arial, sans-serif;
+      box-sizing: border-box; /* Quan trọng */
+    }
+    .form-group textarea {
+      height: 250px;
+      resize: vertical;
+    }
+    .btn-send {
+      padding: 12px 25px;
+      background-color: #00695c;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn-send:hover { background-color: #004d40; }
+    
+    /* CSS cho Alert */
+    .message {
+      padding: 15px 20px;
+      background-color: #28a745;
+      border: 1px solid #1e7e34;
+      color: #fff;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      font-weight: 600;
+      opacity: 1;
+      transition: opacity 0.5s ease-out;
+    }
+    .message.fade-out { opacity: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="/images/logo.png" alt="Logo hệ thống" id="logo_navbar">
+    <h2>STUGATE</h2>
+    <div class="tt">
+      <h4 id="sv_hoTen"><%= giangVien.hoTen %></h4>
+      <form action="/logout" method="get">
+        <button type="submit" id="logout_button">Đăng xuất</button>
+      </form>
+    </div>
+  </header>
+
+  <section>
+    <nav>
+        <ul class="menu">
+          <li><img src="/images/home_icon.png" alt="home_icon"><a href="/gv/trangchu">Trang chủ</a></li>
+          <li><img src="/images/lhct_icon.png" alt="home_icon"><a href="/gv/lophoc">Lớp học của tôi</a></li>
+          <li><img src="/images/nd_icon.png" alt="home_icon"><a href="/gv/nhapdiem">Nhập điểm</a></li>
+          <li><img src="/images/qltl_icon.png" alt="home_icon"><a href="/gv/tailieu">Quản lý tài liệu</a></li>
+          <li class="active"><img src="/images/gtt_icon.png" alt="home_icon"><a href="/gv/thongbao">Gửi thông báo</a></li>
+          <li><img src="/images/thongke_icon.png" alt="home_icon"><a href="/gv/thongke">Thống kê</a></li>
+        </ul>
+    </nav>
+    
+    <main class="content">
+      <div class="content-header">
+        Gửi thông báo cho mã lớp: "<%= lopHoc.maLop %>"
+      </div>
+      
+      <div class="form-container">
+        <% if (message) { %>
+          <div class="message"><%= message %></div>
+        <% } %>
+
+        <form action="/gv/thongbao/<%= lopHoc.maLop %>" method="POST">
+          <div class="form-group">
+            <label for="tieuDe">Tiêu đề</label>
+            <input type="text" id="tieuDe" name="tieuDe" required>
+          </div>
+          <div class="form-group">
+            <label for="noiDung">Nội dung</label>
+            <textarea id="noiDung" name="noiDung" required></textarea>
+          </div>
+          <button type="submit" class="btn-send">Gửi thông báo</button>
+        </form>
+      </div>
+    </main>
+  </section>
+
+  <script>
+    const messageBox = document.querySelector('.message');
+    if (messageBox) {
+      setTimeout(() => {
+        messageBox.classList.add('fade-out');
+        setTimeout(() => {
+          messageBox.remove();
+        }, 500);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>

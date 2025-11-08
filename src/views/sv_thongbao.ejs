@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thông báo - StuGate</title>
+  <link rel="stylesheet" href="/css/dashboard_sv.css">
+  <style>
+    main.content { padding: 0; background: #fff; }
+    .content-header {
+      background-color: #00695c; /* Màu xanh của wireframe */
+      color: white;
+      padding: 15px 20px;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    
+    .notification-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      border: 1px solid #ddd;
+    }
+    .notification-table th, 
+    .notification-table td {
+      padding: 15px 12px;
+      text-align: left;
+      border: 1px solid #ddd;
+    }
+    .notification-table th {
+      background-color: #f7f7f7;
+      color: #333;
+      font-weight: 600;
+    }
+    
+    .notification-table th:first-child, 
+    .notification-table td:first-child {
+      width: 8%;
+      text-align: center;
+    }
+    
+    .notification-content h4 {
+      font-size: 1.1rem;
+      color: #dc3545; /* SỬA LỖI 1: Đổi màu tiêu đề thành đỏ */
+      margin-top: 0;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .notification-content div {
+      font-size: 1rem;
+      line-height: 1.6;
+      white-space: pre-wrap; 
+    }
+    .no-data { padding: 20px; color: #666; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="/images/logo.png" alt="Logo hệ thống" id="logo_navbar">
+    <h2>STUGATE</h2>
+    <div class="tt">
+      <h4 id="sv_hoTen"><%= user.name %></h4>
+      <form action="/logout" method="get">
+        <button type="submit" id="logout_button">Đăng xuất</button>
+      </form>
+    </div>
+  </header>
+
+  <section>
+    <nav>
+        <ul class="menu">
+          <li><img src="/images/home_icon.png" alt="home_icon"><a href="/sv/trangchu">Trang chủ</a></li>
+          <li class="active"><img src="/images/notion_icon.png" alt="home_icon"><a href="/sv/thongbao">Thông báo từ nhà trường</a></li>
+          <li><img src="/images/private_infor_icon.png" alt="home_icon"><a href="/sv/thongtin">Thông tin cá nhân</a></li>
+          <li><img src="/images/tkb_icon.png" alt="home_icon"><a href="/sv/tkb">Thời khóa biểu</a></li>
+          <li><img src="/images/diem_icon.png" alt="home_icon"><a href="/sv/diem">Điểm</a></li>
+          <li><img src="/images/dslh_icon.png" alt="home_icon"><a href="/sv/danhsachlophoc">Danh sách lớp học</a></li>
+          <li><img src="/images/htt_icon.png" alt="home_icon"><a href="/sv/hoctructuyen">Học trực tuyến</a></li>
+        </ul>
+    </nav>
+    
+    <main class="content">
+      <div class="content-header" align ="center">
+        Thông báo
+      </div>
+      
+      <table class="notification-table">
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Nội dung thông báo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (notifications && notifications.length > 0) { %>
+            <% notifications.forEach((tb, index) => { %>
+              <tr>
+                <td><%= index + 1 %></td>
+                <td>
+                  <div class="notification-content">
+                    <h4><%= tb.tieuDe %></h4>
+                    <div><%= tb.noiDung %></div>
+                    
+                    </div>
+                </td>
+              </tr>
+            <% }); %>
+          <% } else { %>
+            <tr>
+              <td colspan="2" class="no-data">Bạn chưa có thông báo nào.</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </main>
+  </section>
+</body>
+</html>

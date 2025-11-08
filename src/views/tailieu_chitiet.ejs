@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Tài liệu Lớp - StuGate</title>
+  <link rel="stylesheet" href="/css/dashboard_sv.css">
+  <style>
+    main.content { padding: 0; background-color: #fff; }
+    .content-header {
+      background-color: #00695c; 
+      color: white;
+      padding: 15px 20px;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .document-section {
+      border: 1px solid #ddd;
+    }
+    .chapter-block {
+      padding: 20px;
+      border-bottom: 1px solid #ddd;
+    }
+    .chapter-block:last-child {
+      border-bottom: none;
+    }
+    .chapter-block h4 {
+      font-size: 1.2rem;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .chapter-block p {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 5px;
+    }
+    .chapter-block a {
+      color: #0056b3;
+      text-decoration: none;
+    }
+    .chapter-block a:hover { text-decoration: underline; }
+    .no-data { padding: 20px; color: #666; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="/images/logo.png" alt="Logo hệ thống" id="logo_navbar">
+    <h2>STUGATE</h2>
+    <div class="tt">
+      <h4 id="sv_hoTen"><%= user.name %></h4>
+      <form action="/logout" method="get">
+        <button type="submit" id="logout_button">Đăng xuất</button>
+      </form>
+    </div>
+  </header>
+
+  <section>
+    <nav>
+        <ul class="menu">
+          <li><img src="/images/home_icon.png" alt="home_icon"><a href="/sv/trangchu">Trang chủ</a></li>
+          <li><img src="/images/notion_icon.png" alt="home_icon"><a href="/sv/thongbao">Thông báo từ nhà trường</a></li>
+          <li><img src="/images/private_infor_icon.png" alt="home_icon"><a href="/sv/thongtin">Thông tin cá nhân</a></li>
+          <li><img src="/images/tkb_icon.png" alt="home_icon"><a href="/sv/tkb">Thời khóa biểu</a></li>
+          <li><img src="/images/diem_icon.png" alt="home_icon"><a href="/sv/diem">Điểm</a></li>
+          <li><img src="/images/dslh_icon.png" alt="home_icon"><a href="/sv/danhsachlophoc">Danh sách lớp học</a></li>
+          <li class="active"><img src="/images/htt_icon.png" alt="home_icon"><a href="/sv/hoctructuyen">Học trực tuyến</a></li>
+        </ul>
+    </nav>
+    
+    <main class="content">
+      <div class="document-section">
+        <div class="content-header">
+          Tài liệu mã lớp: "<%= lopHoc.maLop %>"
+        </div>
+        
+        <% 
+          let chapters = {};
+          documents.forEach(doc => {
+              let chapterName = "Tài liệu khác";
+              
+              // SỬA LỖI REGEX: Tìm kiếm "Chuong 1", "Chuong_1", "Bài 1", v.v.
+              const match = doc.tenFile.match(/(Chuong|Bài|Chapter)[\s_]?(\d+)/i);
+              
+              if (match && match[2]) {
+                  chapterName = "Chương " + match[2];
+              }
+              
+              if (!chapters[chapterName]) {
+                  chapters[chapterName] = [];
+              }
+              chapters[chapterName].push(doc);
+          });
+        %>
+
+        <% if (documents && documents.length > 0) { %>
+          <% Object.keys(chapters).sort().forEach(chapterName => { %>
+            <div class="chapter-block">
+              <h4><%= chapterName %></h4>
+              <% chapters[chapterName].forEach(doc => { %>
+                <p>
+                  Tài liệu học tập: 
+                  <a href="<%= doc.duongDan %>" download><%= doc.tenFile %></a>
+                </p>
+              <% }); %>
+            </div>
+          <% }); %>
+          
+          <% for(let i = Object.keys(chapters).length + 1; i <= 4; i++) { %>
+            <% if (!chapters["Chương " + i]) { %>
+              <div class="chapter-block">
+                <h4>Chương <%= i %></h4>
+                <p>Tài liệu học tập: 
+                  <a href="#" style="color: #777; text-decoration: none; cursor: default;">(Chưa có tài liệu)</a>
+                </p>
+              </div>
+            <% } %>
+          <% } %>
+
+        <% } else { %>
+          <p class="no-data">Lớp này chưa có tài liệu nào.</p>
+        <% } %>
+      </div>
+    </main>
+  </section>
+</body>
+</html>
