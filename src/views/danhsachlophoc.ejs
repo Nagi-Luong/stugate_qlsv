@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Trang chủ</title>
+  <link rel="stylesheet" href="/css/dashboard_sv.css">
+  <link rel="stylesheet" href="/css/classList.css">
+  <style>
+    
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="/images/logo.png" alt="Logo hệ thống" id="logo_navbar">
+    <h2>STUGATE</h2>
+    <div class="tt">
+      <h4 id="sv_hoTen"><%= sinhVien.hoTen %></h4>
+      <form action="/logout" method ="get">
+        <button type="submit" id="logout_button" >Đăng xuất</button>
+      </form>
+      
+    </div>
+  </header>
+
+  <section>
+    <nav>
+        <ul class="menu">
+
+          <li>
+            <img src="/images/home_icon.png" alt="home_icon">
+            <a href="/sv/trangchu">Trang chủ</a>
+          </li>
+
+          <li>
+            <img src="/images/notion_icon.png" alt="notion_icon">
+            <a href="/sv/thongbao">Thông báo từ nhà trường</a>
+          </li>
+
+          <li>
+            <img src="/images/private_infor_icon.png" alt="private_infor_icon">
+            <a href="/sv/thongtin">Thông tin cá nhân</a>
+          </li>
+
+          <li>
+            <img src="/images/tkb_icon.png" alt="tkb_icon">
+            <a href="/sv/tkb">Thời khóa biểu</a>
+          </li>
+
+          <li>
+            <img src="/images/diem_icon.png" alt="diem_icon">
+            <a href="/sv/diem">Điểm</a>
+          </li>
+
+          <li>
+            <img src="/images/dslh_icon.png" alt="home_icon">
+            <a href="/sv/danhsachlophoc">Danh sách lớp học trực tuyến</a>
+          </li>
+
+          <li>
+            <img src="/images/htt_icon.png" alt="home_icon">
+            <a href="/sv/hoctructuyen">Học trực tuyến</a>
+          </li>
+
+        </ul>
+    </nav>
+    
+
+
+
+    <div class="content">
+        
+          <table>
+            <thead>
+              <tr>
+                <th colspan="5">Danh sách lớp học</th>
+              </tr>
+              <tr class="tilte">
+                <th>Mã lớp</th>
+                <th>Tên lớp</th>
+                <th>Học kỳ</th>
+                <th>Mã giảng viên</th>
+                <th>Mã môn học</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (classes && classes.length > 0) { %>
+                <% classes.forEach(lop => { %>
+                  <tr>
+                    <td><%= lop.maLop %></td>
+                    <td><%= lop.tenLop %></td>
+                    <td><%= lop.hocKy %></td>
+                    <td><%= lop.maGV %></td>
+                    <td><%= lop.maMon %></td>
+                  </tr>
+                <% }) %>
+              <% } else { %>
+                <tr>
+                  <td colspan="5">Không có lớp học nào được tìm thấy.</td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        
+    </div>
+  </section>
+
+
+  
+  <script src="/js/menu.js"></script>
+</body>
+</html>

@@ -187,3 +187,7 @@ section {
     padding: 20px;
 }
 
+.menu li.active {
+    background-color: grey; 
+  }
+

@@ -32,5 +32,10 @@
     ORDER BY lich.thuTrongTuan, lich.tietHoc;
   
 
+use stugate
 
   SELECT * from sinhvien
+
+  SELECT * from giangvien
+
+  SELECT lh.maLop, lh.tenLop, lh.hocKy, lh.maGV, lh.maMH FROM DangKyHoc dk JOIN LopHoc lh ON dk.maLop = lh.maLop WHERE dk.maSV = 'sv001';

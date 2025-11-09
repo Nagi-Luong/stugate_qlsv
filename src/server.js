@@ -13,8 +13,14 @@ const loginRouter = require('./routes/login');
 const dashboardRoutes = require('./routes/dashboard');
 const session = require('express-session');
 const authRoutes = require('./routes/logout');
-const timeTableRouter = require('./routes/timetableRoute');
-const svInfoRouter = require('./routes/svInfoRoute');
+const timeTableRouter = require('./routes/timeTableRoute')
+const searchPointRouter = require('./routes/searchPoint');
+const documentRouter = require('./routes/documentRoute');
+const notificationSVRouter = require('./routes/notificationSVRoute');
+const notificationRouter = require('./routes/notificationRoute');
+const gradeEntryRouter = require('./routes/gradeEntryRouter');
+const classListRoute = require('./routes/classListRoute')
+const sv_inforRoute = require('./routes/sv_inforRouter')
 // Middleware parse body
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -38,8 +44,14 @@ app.use(express.static('public'));
 app.use('/', loginRouter);
 app.use('/', dashboardRoutes);
 app.use('/', authRoutes);
-app.use('/', timeTableRouter);
-app.use('/', svInfoRouter);
+app.use('/',timeTableRouter)
+app.use('/', searchPointRouter); 
+app.use('/', documentRouter);
+app.use('/', notificationSVRouter);
+app.use('/', notificationRouter);
+app.use('/', gradeEntryRouter);
+app.use('/',classListRoute)
+app.use('/',sv_inforRoute)
 
 app.listen(port, hostname, () => {
   console.log(`Example app listening on http://${hostname}:${port}`);
