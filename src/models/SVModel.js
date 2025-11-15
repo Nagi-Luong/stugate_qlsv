@@ -80,6 +80,24 @@ async function verifyPassword(maSV, password) {
     return false;
   }
 }
+/**
+ * Change student password
+ * @param {string} maSV
+ * @param {string} newPassword
+ * @returns {Promise<boolean>} success
+ */
+async function changePassword(maSV, newPassword) {
+  try {
+    const query = `UPDATE SinhVien SET matKhau = ? WHERE maSV = ?`;
+    const [result] = await db.query(query, [newPassword, maSV]);
+    return result.affectedRows > 0;
+  } catch (error) {
+    console.error('Error changing password:', error);
+    throw error;
+  }
+}
+
+
 // SỬA LỖI 2: Cập nhật SQL để lấy Mã Môn Học và Số Tín Chỉ
 async function getDiem(maSV) {
     const query = `
@@ -173,4 +191,4 @@ async function getNotifications(maSV) {
 
 
 
-module.exports = { findByID, getTimetable, updateInfo, verifyPassword,getDiem,getDocumentsForClass,getEnrolledClasses,getNotifications };
+module.exports = { findByID, getTimetable, updateInfo, verifyPassword,getDiem,getDocumentsForClass,getEnrolledClasses,getNotifications,changePassword };
