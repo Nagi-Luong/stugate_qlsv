@@ -206,10 +206,10 @@ inputSdt.addEventListener('input', () => {
   }
 });
 
-// ========== CHANGE PASSWORD BUTTON (No function for now) ==========
+// ========== CHANGE PASSWORD BUTTON  ==========
 const btnChangePassword = document.getElementById('btn-change-password');
 btnChangePassword.addEventListener('click', () => {
-  // No function yet as requested
-  alert('Tính năng đổi mật khẩu sẽ được cập nhật sau');
+  // Navigate to the change-password page
+  window.location.href = '/sv/doi-mk';
 });
 

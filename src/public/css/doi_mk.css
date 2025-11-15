@@ -1,0 +1,140 @@
+
+/* === NỘI DUNG ====================================================================== */
+.content { 
+  flex: 1; 
+  padding: 30px; 
+  display: flex; 
+  justify-content: center; 
+  align-items: flex-start; 
+}
+
+.change-password-card { 
+  background: #fff; 
+  border-radius: 12px; 
+  padding: 32px; 
+  width: 100%; 
+  max-width: 480px; 
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1); 
+  margin-top: 20px;
+}
+
+.change-password-card h3 { 
+  color: #fff; 
+  background: linear-gradient(135deg, #00695c, #004d40); 
+  padding: 16px 24px; 
+  margin: -32px -32px 28px -32px; 
+  border-radius: 12px 12px 0 0; 
+  font-size: 20px; 
+  font-weight: 600; 
+  text-align: center;
+}
+
+/* === YÊU CẦU MẬT KHẨU === */
+.password-requirements { 
+  background: #f0f7f6; 
+  border-left: 4px solid #00695c; 
+  padding: 14px 16px; 
+  margin-bottom: 24px; 
+  border-radius: 0 6px 6px 0; 
+  font-size: 14px; 
+  color: #004d40;
+}
+.password-requirements p {  margin-bottom: 6px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 500;          }
+.password-requirements ul { 
+  margin-left: 18px; 
+  line-height: 1.5; 
+  color: #333; 
+}
+.password-requirements li { font-size: 13.5px; }
+
+/* === FORM === */
+#change-password-form { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 18px; 
+}
+
+.form-group { 
+  display: flex; 
+  flex-direction: column; 
+}
+
+.form-group label { 
+  font-weight: 600; 
+  color: #004d40; 
+  margin-bottom: 6px; 
+  font-size: 14.5px; 
+}
+
+.form-group input { 
+  padding: 12px 14px; 
+  border: 1.5px solid #ccc; 
+  border-radius: 6px; 
+  font-size: 15px; 
+  transition: all 0.3s; 
+}
+
+.form-group input:focus { 
+  outline: none; 
+  border-color: #00695c; 
+  box-shadow: 0 0 0 3px rgba(0, 105, 92, 0.15); 
+}
+
+.submit-btn { 
+  background: #00695c; 
+  color: white; 
+  border: none; 
+  padding: 14px; 
+  font-size: 15px; 
+  font-weight: 600; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  transition: 0.3s; 
+  margin-top: 10px;
+}
+
+.submit-btn:hover { 
+  background: #004d40; 
+  transform: translateY(-1px); 
+  box-shadow: 0 4px 12px rgba(0, 105, 92, 0.3);
+}
+
+/* === NÚT QUAY LẠI === */
+.back-link { 
+  display: flex; 
+  align-items: center; 
+  gap: 6px; 
+  margin-top: 24px; 
+  color: #00695c; 
+  text-decoration: none; 
+  font-size: 14px; 
+  font-weight: 500; 
+  justify-content: center;
+}
+
+.back-link:hover { 
+  color: #004d40; 
+  text-decoration: underline; 
+}
+
+.back-link svg { 
+  stroke: currentColor; 
+  width: 16px; 
+  height: 16px; 
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 992px) {
+  section.warp { flex-direction: column; }
+  nav { width: 100%; height: auto; border-right: none; border-bottom: 1px solid #ddd; }
+  .menu { display: flex; overflow-x: auto; padding: 10px 0; }
+  .menu li { min-width: 160px; justify-content: center; }
+  .content { padding: 20px; }
+}
+
+@media (max-width: 600px) {
+  .change-password-card { padding: 24px; margin-top: 10px; }
+  .change-password-card h3 { font-size: 18px; padding: 14px; }
+  .password-requirements { padding: 12px; font-size: 13.5px; }
+}
