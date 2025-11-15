@@ -38,7 +38,11 @@ const getChangePassword = async (req, res) => {
       return res.status(404).send('Không tìm thấy thông tin sinh viên');
     }
 
-    res.render('doi_mk', { user, sinhVien });
+    // Read optional messages from query (so POST handlers can redirect here)
+    const success = req.query.success || null;
+    const error = req.query.error || null;
+
+    res.render('doi_mk', { user, sinhVien, success, error });
   } catch (error) {
     console.error('Error loading change-password page:', error);
     res.status(500).send('Lỗi khi tải trang đổi mật khẩu');
@@ -140,37 +144,37 @@ const changePassword = async (req, res) => {
 
     // Basic validation
     if (!oldPassword || !newPassword || !confirmPassword) {
-      return res.render('doi_mk', { user, sinhVien, error: 'Vui lòng điền tất cả các trường' });
+      return res.redirect('/sv/doi-mk?error=' + encodeURIComponent('Vui lòng điền tất cả các trường'));
     }
 
     // Verify old password
     const isValid = await sinhVienModel.verifyPassword(user.id, oldPassword);
     if (!isValid) {
-      return res.render('doi_mk', { user, sinhVien, error: 'Mật khẩu cũ không đúng' });
+      return res.redirect('/sv/doi-mk?error=' + encodeURIComponent('Mật khẩu cũ không đúng'));
     }
 
     // Validate new password rules
     const pwd = newPassword;
     if (pwd.length < 8) {
-      return res.render('doi_mk', { user, sinhVien, error: 'Mật khẩu mới phải tối thiểu 8 ký tự' });
+      return res.redirect('/sv/doi-mk?error=' + encodeURIComponent('Mật khẩu mới phải tối thiểu 8 ký tự'));
     }
     const upper = /[A-Z]/.test(pwd);
     const lower = /[a-z]/.test(pwd);
     const digit = /[0-9]/.test(pwd);
     if (!upper || !lower || !digit) {
-      return res.render('doi_mk', { user, sinhVien, error: 'Mật khẩu mới phải chứa ít nhất 1 chữ hoa, 1 chữ thường và 1 số' });
+      return res.redirect('/sv/doi-mk?error=' + encodeURIComponent('Mật khẩu mới phải chứa ít nhất 1 chữ hoa, 1 chữ thường và 1 số'));
     }
 
     if (newPassword !== confirmPassword) {
-      return res.render('doi_mk', { user, sinhVien, error: 'Xác nhận mật khẩu không khớp' });
+      return res.redirect('/sv/doi-mk?error=' + encodeURIComponent('Xác nhận mật khẩu không khớp'));
     }
 
     // Update password in DB
     const success = await sinhVienModel.changePassword(user.id, newPassword);
     if (success) {
-      return res.render('doi_mk', { user, sinhVien, success: 'Đổi mật khẩu thành công' });
+      return res.redirect('/sv/doi-mk?success=' + encodeURIComponent('Đổi mật khẩu thành công'));
     } else {
-      return res.render('doi_mk', { user, sinhVien, error: 'Không thể đổi mật khẩu, thử lại sau' });
+      return res.redirect('/sv/doi-mk?error=' + encodeURIComponent('Không thể đổi mật khẩu, thử lại sau'));
     }
   } catch (error) {
     console.error('Error changing password:', error);
