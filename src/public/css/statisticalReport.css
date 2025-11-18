@@ -1,0 +1,41 @@
+.content {
+    padding: 20px;
+    width: 100%;
+  }
+  
+  .filters {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+  
+  .filters label {
+    font-weight: bold;
+  }
+  
+  .filters select {
+    padding: 5px 8px;
+    border-radius: 5px;
+    border: 1px solid #999;
+  }
+  
+  #btnXem {
+    padding: 7px 14px;
+    border: none;
+    background-color: #3a7bd5;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  
+  .chart-container {
+    width: 80%;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  

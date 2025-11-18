@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Báo cáo thống kê</title>
+
+  <link rel="stylesheet" href="/css/dashboard_sv.css">
+  <link rel="stylesheet" href="/css/statisticalReport.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+  <img src="/images/logo.png" alt="Logo" id="logo_navbar">
+  <h2>STUGATE</h2>
+  <div class="tt">
+    <h4 id="sv_hoTen"><%= quanLy ? quanLy.hoTen : "Quản lý" %></h4>
+    <form action="/logout" method="get">
+      <button type="submit" id="logout_button">Đăng xuất</button>
+    </form>
+  </div>
+</header>
+
+<section>
+  <nav>
+    <ul class="menu">
+      <li>
+        <img src="/images/home_icon.png" alt="home_icon">
+        <a href="/dashboard">Trang chủ</a>
+      </li>
+      <li class="active">
+        <img src="/images/bctk_icon.png" alt="stat_icon">
+        <a href="/statistical-report">Báo cáo thống kê</a>
+      </li>
+      <li>
+        <img src="/images/tkgpasv_icon.png" alt="gpa_icon">
+        <a href="/gpa-report">Thống kê GPA sinh viên</a>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="content">
+    <h3>Báo cáo thống kê điểm</h3>
+
+    <!-- Bộ lọc -->
+    <form method="get" action="/ql/statisticalReport">
+      <div class="filters">
+        <div>
+          <label for="hocKy">Học kỳ:</label>
+          <select name="hocKy" id="hocKy">
+            <option value="">-- Chọn học kỳ --</option>
+            <% listHocKy.forEach(hk => { %>
+              <option value="<%= hk %>" <%= selectedHocKy == hk ? "selected" : "" %>><%= hk %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div>
+          <label for="monHoc">Môn học:</label>
+          <select name="maMH" id="monHoc">
+            <option value="">-- Chọn môn học --</option>
+            <% listMonHoc.forEach(mh => { %>
+              <option value="<%= mh.maMH %>" <%= selectedMonHoc == mh.maMH ? "selected" : "" %>><%= mh.tenMH %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <button type="submit" id="btnXem">Xem thống kê</button>
+      </div>
+    </form>
+
+   
+
+    <!-- Biểu đồ phân bố điểm -->
+    <% if (scores.length > 0) { %>
+      <div class="chart-container">
+        <canvas id="chartPhanBo"></canvas>
+      </div>
+    <% } %>
+
+     <!-- Điểm trung bình -->
+     <% if (scores.length > 0) { %>
+        <% 
+          let total = 0;
+          scores.forEach(s => total += parseFloat(s.diemTongKet));
+          let avg = (total / scores.length).toFixed(2);
+        %>
+        <p>Điểm trung bình: <strong><%= avg %></strong></p>
+      <% } else if (selectedHocKy && selectedMonHoc) { %>
+        <p>Chưa có dữ liệu điểm cho môn học và học kỳ này.</p>
+      <% } %>
+  </main>
+</section>
+
+<!-- Truyền dữ liệu scores cho JS -->
+<script>
+  const scoresData = <%- JSON.stringify(scores.map(s => parseFloat(s.diemTongKet))) %>;
+</script>
+<script src="/js/statisticalReport.js"></script>
+</body>
+</html>

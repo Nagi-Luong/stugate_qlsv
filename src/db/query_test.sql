@@ -39,3 +39,15 @@ use stugate
   SELECT * from giangvien
 
   SELECT lh.maLop, lh.tenLop, lh.hocKy, lh.maGV, lh.maMH FROM DangKyHoc dk JOIN LopHoc lh ON dk.maLop = lh.maLop WHERE dk.maSV = 'sv001';
+
+
+SELECT 
+      d.diemTongKet
+    FROM Diem d
+    JOIN LopHoc lh ON d.maLop = lh.maLop
+    JOIN MonHoc mh ON lh.maMH = mh.maMH
+    WHERE mh.maMH = ? AND lh.hocKy =?
+
+
+SELECT maMH, tenMH FROM MonHoc ORDER BY tenMH ASC
+

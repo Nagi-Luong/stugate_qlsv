@@ -21,6 +21,7 @@ const notificationRouter = require('./routes/notificationRoute');
 const gradeEntryRouter = require('./routes/gradeEntryRouter');
 const classListRoute = require('./routes/classListRoute')
 const sv_inforRoute = require('./routes/sv_inforRouter')
+const statisticalReport = require('./routes/statisticalReport')
 // Middleware parse body
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -52,6 +53,8 @@ app.use('/', notificationRouter);
 app.use('/', gradeEntryRouter);
 app.use('/',classListRoute)
 app.use('/',sv_inforRoute)
+
+app.use('/',statisticalReport)
 
 app.listen(port, hostname, () => {
   console.log(`Example app listening on http://${hostname}:${port}`);

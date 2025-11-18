@@ -191,4 +191,5 @@ async function getNotifications(maSV) {
 
 
 
-module.exports = { findByID, getTimetable, updateInfo, verifyPassword,getDiem,getDocumentsForClass,getEnrolledClasses,getNotifications,changePassword };
+
+module.exports = { findByID, getTimetable, updateInfo, verifyPassword,getDiem,getDocumentsForClass,getEnrolledClasses,getNotifications,changePassword};
