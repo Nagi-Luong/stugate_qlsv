@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Tài liệu - StuGate</title>
+  <link rel="stylesheet" href="/css/dashboard_sv.css">
+  <link rel="stylesheet" href="/css/gv_tailieu.css">
+</head>
+<body>
+  <header>
+    <img src="/images/logo.png" alt="Logo hệ thống" id="logo_navbar">
+    <h2>STUGATE</h2>
+    <div class="tt">
+  <h4 id="sv_hoTen"><%= giangVien.name %></h4>
+  
+  <form action="/logout" method="get">
+    <button type="submit" id="logout_button">Đăng xuất</button>
+  </form>
+</div>
+  </header>
+  <section>
+    <nav>
+        <ul class="menu">
+          <li><img src="/images/home_icon.png" alt="home_icon"><a href="/gv/trangchu">Trang chủ</a></li>
+          <li><img src="/images/lhct_icon.png" alt="home_icon"><a href="/gv/lophoc">Lớp học của tôi</a></li>
+          <li><img src="/images/nd_icon.png" alt="home_icon"><a href="/gv/nhapdiem">Nhập điểm</a></li>
+          <li  class="active"><img src="/images/qltl_icon.png" alt="home_icon"><a href="/gv/tailieu">Quản lý tài liệu</a></li>
+          <li><img src="/images/gtt_icon.png" alt="home_icon"><a href="/gv/thongbao">Gửi thông báo</a></li>
+          <li><img src="/images/thongke_icon.png" alt="home_icon"><a href="/gv/thongke">Thống kê</a></li>
+        </ul>
+    </nav>
+    <main class="content">
+      <div class="content-header" align ="center">Quản lý tài liệu</div>
+      <div class="class-grid">
+        <% if (lopHoc && lopHoc.length > 0) { %>
+          <% 
+            const backgrounds = ['bg-1', 'bg-2', 'bg-3'];
+            lopHoc.forEach((lop, index) => {
+              const bgClass = backgrounds[index % backgrounds.length];
+          %>
+            <a href="/gv/tailieu/<%= lop.maLop %>" class="class-card">
+              <div class="card-background <%= bgClass %>"></div>
+              <div class="card-content">
+                <h4><%= lop.tenLop %></h4>
+                <p><%= lop.maLop %></p>
+              </div>
+            </a>
+          <% }); %>
+        <% } else { %>
+          <p>Bạn chưa dạy lớp nào.</p>
+        <% } %>
+      </div>
+    </main>
+  </section>
+</body>
+</html>

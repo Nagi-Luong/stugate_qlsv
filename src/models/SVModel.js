@@ -190,6 +190,25 @@ async function getNotifications(maSV) {
 }
 
 
+async function getStudentsInClass(maLop) {
+  const query = `
+    SELECT 
+        sv.maSV, 
+        sv.hoTen, 
+        d.diemThanhPhan,
+        d.diemCuoiKy,
+        d.diemTongKet
+    FROM DangKyHoc dkh
+    JOIN SinhVien sv ON dkh.maSV = sv.maSV
+    LEFT JOIN Diem d ON d.maSV = sv.maSV AND d.maLop = dkh.maLop
+    WHERE dkh.maLop = ?
+  `;
+
+  const [rows] = await db.query(query, [maLop]);
+  return rows;
+}
 
 
-module.exports = { findByID, getTimetable, updateInfo, verifyPassword,getDiem,getDocumentsForClass,getEnrolledClasses,getNotifications,changePassword};
+
+
+module.exports = { findByID, getTimetable, updateInfo, verifyPassword,getDiem,getDocumentsForClass,getEnrolledClasses,getNotifications,changePassword,getStudentsInClass};

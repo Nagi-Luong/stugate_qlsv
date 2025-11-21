@@ -53,4 +53,14 @@ async function getFinalScoresBySubjectAndSemester(maMH, hocKy) {
   }
 }
 
-module.exports = {findByID, getAllHocKy, getAllMonHoc, getFinalScoresBySubjectAndSemester };
+async function getAllStudentsGPA() {
+  const query = `
+    SELECT maSV, hoTen, email, diemGPA 
+    FROM SinhVien 
+    ORDER BY diemGPA DESC
+  `;
+  const [rows] = await db.query(query);
+  return rows;
+}
+
+module.exports = {findByID, getAllHocKy, getAllMonHoc, getFinalScoresBySubjectAndSemester,getAllStudentsGPA };

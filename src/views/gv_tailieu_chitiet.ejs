@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Tài liệu - StuGate</title>
+  <link rel="stylesheet" href="/css/dashboard_sv.css">
+  <link rel="stylesheet" href="/css/gv_tailieu_chitiet.css">
+</head>
+<body>
+  <header>
+    <img src="/images/logo.png" alt="Logo hệ thống" id="logo_navbar">
+    <h2>STUGATE</h2>
+    <div class="tt">
+  <h4 id="sv_hoTen"><%= giangVien.hoTen %></h4>
+  
+  <form action="/logout" method="get">
+    <button type="submit" id="logout_button">Đăng xuất</button>
+  </form>
+</div>
+  </header>
+
+  <section>
+    <nav>
+        <ul class="menu">
+          <li><img src="/images/home_icon.png" alt=""><a href="/gv/trangchu">Trang chủ</a></li>
+          <li><img src="/images/lhct_icon.png" alt=""><a href="/gv/lophoc">Lớp học của tôi</a></li>
+          <li><img src="/images/nd_icon.png" alt=""><a href="/gv/nhapdiem">Nhập điểm</a></li>
+          <li class="active"><img src="/images/qltl_icon.png" alt=""><a href="/gv/tailieu">Quản lý tài liệu</a></li>
+          <li><img src="/images/gtt_icon.png" alt=""><a href="/gv/thongbao">Gửi thông báo</a></li>
+          <li><img src="/images/thongke_icon.png" alt=""><a href="/gv/thongke">Thống kê</a></li>
+        </ul>
+    </nav>
+    
+    <main class="content">
+      <div class="content-header">
+        Tải tài liệu môn học: <%= monHoc.tenMon %> (Mã lớp: <%= lopHoc.maLop %>)
+      </div>
+
+      <% if (message) { %>
+        <div class="message"><%= message %></div>
+      <% } %>
+
+      <form id="upload-form" action="/gv/tailieu/upload/<%= lopHoc.maLop %>" method="POST" enctype="multipart/form-data">
+        <table>
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Chương</th>
+              <th>Tên tài liệu hiện tại</th>
+              <th>Chọn file mới & Tải lên</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% for(let i = 1; i <= 10; i++) { %>
+              <% 
+                const chapter = chapters.find(c => c.soChuong === i) || { tenFile: null, daTaiLen: false };
+              %>
+              <tr>
+                <td style="text-align:center;"><%= i %></td>
+                <td><strong>Chương <%= i %></strong></td>
+                <td>
+                  <span class="file-name <%= chapter.tenFile ? 'has-file' : '' %>">
+                    <%= chapter.tenFile || 'Chưa có tài liệu' %>
+                  </span>
+                </td>
+                <td>
+                  <div class="file-upload-group">
+                    <label class="btn-choose">
+                      Chọn file
+                      <input type="file" name="file_chuong_<%= i %>" class="file-input" accept=".pdf,.docx,.pptx,.zip">
+                    </label>
+                    <span class="file-name" id="name_chuong_<%= i %>">Không có file nào được chọn</span>
+                    
+                  </div>
+                </td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+
+        <button type="submit" class="btn-save-all">Lưu tất cả tài liệu đã chọn</button>
+      </form>
+    </main>
+  </section>
+
+<script>
+    // 1. Hiển thị tên file khi chọn (Giữ nguyên của bạn)
+    document.querySelectorAll('.file-input').forEach(input => {
+      input.addEventListener('change', function() {
+        const chuong = this.name.split('_')[2];
+        const fileName = this.files.length > 0 ? this.files[0].name : 'Không có file nào được chọn';
+        document.getElementById(`name_chuong_${chuong}`).textContent = fileName;
+        
+        // Kích hoạt nút tải lên nếu có file
+        const btn = this.closest('tr').querySelector('.btn-upload');
+        if (this.files.length > 0) {
+          btn.textContent = 'Tải lên';
+          btn.classList.remove('uploaded');
+          btn.disabled = false;
+        }
+      });
+    });
+
+    // 2. Xử lý thông báo (Thêm phần Alert và dọn dẹp URL)
+    <% if (typeof message !== 'undefined' && message) { %>
+        // Cách 1: Hiện Alert (như bạn yêu cầu)
+        alert("<%= message %>");
+
+        // Cách 2: Fade out cái thanh thông báo màu xanh (Code cũ của bạn)
+        const msg = document.querySelector('.message');
+        if (msg) {
+            setTimeout(() => {
+                msg.classList.add('fade-out');
+                setTimeout(() => msg.remove(), 600);
+            }, 3000);
+        }
+
+        // QUAN TRỌNG: Xóa ?status=... trên thanh địa chỉ để khi F5 không bị hiện lại
+        if (window.history.replaceState) {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('status');
+            window.history.replaceState(null, '', url.toString());
+        }
+    <% } %>
+  </script>
+</body>
+</html>

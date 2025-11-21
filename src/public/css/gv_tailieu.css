@@ -1,0 +1,41 @@
+
+
+
+
+
+main.content { padding: 20px; background: #fff; }
+.content-header {
+  background-color: #00695c; color: white; padding: 15px 20px;
+  font-size: 1.1rem; font-weight: 600; margin-bottom: 20px;
+}
+.class-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+.class-card {
+  display: flex; flex-direction: column; background-color: #fff;
+  border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-decoration: none; color: #333; transition: transform 0.2s;
+  overflow: hidden;
+}
+.class-card:hover { transform: translateY(-5px); }
+.card-background { height: 120px; background-size: cover; background-position: center; }
+.bg-1 { background-image: url('https://picsum.photos/id/1060/400/200'); }
+.bg-2 { background-image: url('https://picsum.photos/id/1074/400/200'); }
+.bg-3 { background-image: url('https://picsum.photos/id/40/400/200'); }
+.card-content { padding: 15px; border-top: 1px solid #eee; }
+.card-content h4 { 
+  font-size: 1.1rem; 
+  color: #333; 
+  margin-bottom: 5px; 
+  /* Thêm các thuộc tính này để tránh vỡ dòng */
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis; 
+}
+.card-content p { 
+  font-size: 0.9rem; 
+  color: #666; 
+  margin: 0; 
+}

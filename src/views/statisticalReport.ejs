@@ -16,7 +16,7 @@
   <h2>STUGATE</h2>
   <div class="tt">
     <h4 id="sv_hoTen"><%= quanLy ? quanLy.hoTen : "Quản lý" %></h4>
-    <form action="/logout" method="get">
+    <form action="/" method="get">
       <button type="submit" id="logout_button">Đăng xuất</button>
     </form>
   </div>
@@ -27,15 +27,15 @@
     <ul class="menu">
       <li>
         <img src="/images/home_icon.png" alt="home_icon">
-        <a href="/dashboard">Trang chủ</a>
+        <a href="/ql/trangchu">Trang chủ</a>
       </li>
       <li class="active">
         <img src="/images/bctk_icon.png" alt="stat_icon">
-        <a href="/statistical-report">Báo cáo thống kê</a>
+        <a href="/ql/statisticalReport">Báo cáo thống kê</a>
       </li>
       <li>
         <img src="/images/tkgpasv_icon.png" alt="gpa_icon">
-        <a href="/gpa-report">Thống kê GPA sinh viên</a>
+        <a href="/ql/thongkegpa">Thống kê GPA sinh viên</a>
       </li>
     </ul>
   </nav>
@@ -95,8 +95,9 @@
 
 <!-- Truyền dữ liệu scores cho JS -->
 <script>
-  const scoresData = <%- JSON.stringify(scores.map(s => parseFloat(s.diemTongKet))) %>;
+  const scoresData = <%- JSON.stringify(scoresData) %>;
 </script>
+
 <script src="/js/statisticalReport.js"></script>
 </body>
 </html>

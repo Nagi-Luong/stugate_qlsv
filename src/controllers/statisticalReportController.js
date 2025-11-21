@@ -21,13 +21,14 @@ const getStatisticalReport = async (req, res) => {
     if (hocKy && maMH) {
       scores = await QLModel.getFinalScoresBySubjectAndSemester(maMH, hocKy);
     }
-
+    const scoresData = scores.map(s => parseFloat(s.diemTongKet));
     // Render view
     res.render("statisticalReport", {
       quanLy,
       listHocKy,
       listMonHoc,
       scores,
+      scoresData,
       selectedHocKy: hocKy,
       selectedMonHoc: maMH
     });

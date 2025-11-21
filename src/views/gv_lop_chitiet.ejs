@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thông tin Lớp - StuGate</title>
+  <link rel="stylesheet" href="/css/dashboard_sv.css">
+  <style>
+    main.content { 
+      padding: 0; 
+      background: #fff; 
+      /* Đảm bảo nội dung không tràn ra ngoài nếu có quá nhiều dòng */
+      overflow-x: auto; 
+    }
+    .content-header {
+      background-color: #f7f7f7; /* Thay đổi màu nền để khớp hình */
+      color: #333;             /* Thay đổi màu chữ */
+      padding: 15px 20px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-bottom: 1px solid #ddd; /* Thêm đường kẻ dưới */
+      margin-bottom: 0; /* Loại bỏ margin-bottom cũ */
+    }
+    /* Style cho phần "Sĩ số" */
+    .content-header span {
+      font-weight: normal; /* Cho chữ "Sĩ số" bình thường */
+      font-size: 0.95rem;  /* Kích thước nhỏ hơn một chút */
+      color: #555;        /* Màu xám nhạt */
+      display: block;      /* Đặt trên dòng mới */
+      margin-top: 5px;     /* Khoảng cách với tiêu đề */
+    }
+
+    table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      font-size: 0.9rem; 
+    }
+    th, td { 
+      padding: 14px 10px; 
+      text-align: left; 
+      border-bottom: 1px solid #eee; 
+    }
+    th {
+      background-color: #00695c; /* Màu xanh đậm cho head table */
+      color: white;             /* Chữ trắng */
+      font-weight: 600;
+    }
+    th:first-child, td:first-child { 
+        width: 10%; 
+        text-align: center; 
+    }
+    th:nth-child(2), td:nth-child(2) { 
+        width: 25%; /* Giảm chiều rộng Mã sinh viên */
+    }
+    td { /* Thêm border cho các ô trong tbody */
+        border-right: 1px solid #eee;
+    }
+    td:last-child {
+        border-right: none; /* Loại bỏ border cuối cùng */
+    }
+    tbody tr:nth-child(even) { /* Nền xen kẽ cho dễ nhìn */
+        background-color: #f9f9f9;
+    }
+    tbody tr:hover { /* Hiệu ứng hover */
+        background-color: #f0f0f0;
+    }
+    .no-data { 
+        text-align: center; 
+        padding: 20px; 
+        color: #777; 
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="/images/logo.png" alt="Logo hệ thống" id="logo_navbar">
+    <h2>STUGATE</h2>
+    <div class="tt">
+      <h4 id="sv_hoTen"><%= giangVien.hoTen %></h4>
+      <form action="/logout" method="get">
+        <button type="submit" id="logout_button">Đăng xuất</button>
+      </form>
+    </div>
+  </header>
+
+  <section>
+    <nav>
+        <ul class="menu">
+          <li><img src="/images/home_icon.png" alt="home_icon"><a href="/gv/trangchu">Trang chủ</a></li>
+          <li class="active"><img src="/images/lhct_icon.png" alt="home_icon"><a href="/gv/lophoc">Lớp học của tôi</a></li>
+          <li><img src="/images/nd_icon.png" alt="home_icon"><a href="/gv/nhapdiem">Nhập điểm</a></li>
+          <li><img src="/images/qltl_icon.png" alt="home_icon"><a href="/gv/tailieu">Quản lý tài liệu</a></li>
+          <li><img src="/images/gtt_icon.png" alt="home_icon"><a href="/gv/thongbao">Gửi thông báo</a></li>
+          <li><img src="/images/thongke_icon.png" alt="home_icon"><a href="/gv/thongke">Thống kê</a></li>
+        </ul>
+    </nav>
+    
+    <main class="content">
+      <div class="content-header">
+        Thông tin lớp: "<%= lopHoc.tenLop %>"
+        <span>Sĩ số: <%= students.length %></span>
+      </div>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Mã sinh viên</th>
+            <th>Họ và tên</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (students && students.length > 0) { %>
+            <% students.forEach((sv, index) => { %>
+              <tr>
+                <td><%= index + 1 %></td>
+                <td><%= sv.maSV %></td>
+                <td><%= sv.hoTen %></td>
+              </tr>
+            <% }); %>
+          <% } else { %>
+            <tr>
+              <td colspan="3" class="no-data">Lớp này chưa có sinh viên đăng ký.</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </main>
+  </section>
+</body>
+</html>

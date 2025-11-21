@@ -22,6 +22,9 @@ const gradeEntryRouter = require('./routes/gradeEntryRouter');
 const classListRoute = require('./routes/classListRoute')
 const sv_inforRoute = require('./routes/sv_inforRouter')
 const statisticalReport = require('./routes/statisticalReport')
+const gv_thongkeRoute = require('./routes/gv_thongkeRoute');
+const lecturerRouter = require('./routes/lecturerRoute');
+const managerRouter = require('./routes/managerRoute');
 // Middleware parse body
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -36,7 +39,7 @@ configViewEngine(app);
 
 
 app.use(session({
-  secret: 'secret_key_example',  // để trong .env nếu cần
+  secret: 'secret_key_example',  
   resave: false,
   saveUninitialized: false,
 }));
@@ -53,9 +56,10 @@ app.use('/', notificationRouter);
 app.use('/', gradeEntryRouter);
 app.use('/',classListRoute)
 app.use('/',sv_inforRoute)
-
 app.use('/',statisticalReport)
-
+app.use('/', gv_thongkeRoute);
+app.use('/', lecturerRouter);
+app.use('/', managerRouter);
 app.listen(port, hostname, () => {
   console.log(`Example app listening on http://${hostname}:${port}`);
 });

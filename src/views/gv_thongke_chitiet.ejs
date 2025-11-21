@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Thống kê chi tiết - StuGate</title>
+    <link rel="stylesheet" href="/css/dashboard_sv.css">
+    <link rel="stylesheet" href="/css/gv_thongke.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <header>
+        <img src="/images/logo.png" alt="Logo hệ thống" id="logo_navbar">
+        <h2>STUGATE</h2>
+        <div class="tt">
+            <h4 id="sv_hoTen">
+                <%= giangVien.name %>
+            </h4>
+            <form action="/logout" method="get">
+                <button type="submit" id="logout_button">Đăng xuất</button>
+            </form>
+        </div>
+    </header>
+    <section>
+        <nav>
+            <ul class="menu">
+                <li><img src="/images/home_icon.png" alt=""><a href="/gv/trangchu">Trang chủ</a></li>
+                <li><img src="/images/lhct_icon.png" alt=""><a href="/gv/lophoc">Lớp học của tôi</a></li>
+                <li><img src="/images/nd_icon.png" alt=""><a href="/gv/nhapdiem">Nhập điểm</a></li>
+                <li><img src="/images/qltl_icon.png" alt=""><a href="/gv/tailieu">Quản lý tài liệu</a></li>
+                <li><img src="/images/gtt_icon.png" alt=""><a href="/gv/thongbao">Gửi thông báo</a></li>
+                <li class="active"><img src="/images/thongke_icon.png" alt=""><a href="/gv/thongke">Thống kê</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <div class="content-header">
+                Thống kê điểm của lớp: "<%= lopHoc.tenLop %>" (Mã: <%= lopHoc.maLop %>)
+            </div>
+
+            <div class="stats-container">
+                <div class="chart-wrapper">
+                    <canvas id="scoreChart"></canvas>
+                </div>
+
+                <div class="stats-info">
+                    <p>Điểm trung bình: <span>
+                            <%= stats.avg %>
+                        </span></p>
+                    <p>Điểm cao nhất: <span>
+                            <%= stats.max %>
+                        </span></p>
+                    <p>Điểm thấp nhất: <span>
+                            <%= stats.min %>
+                        </span></p>
+                    <p>Tổng số sinh viên đã có điểm: <span>
+                            <%= stats.count %>
+                        </span></p>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <script>
+        // Lấy dữ liệu từ Server gửi xuống EJS và chuyển thành biến JS
+        const chartData = [<%= chartData %>]; // Ví dụ: [2, 5, 10, 8, 3]
+
+        const ctx = document.getElementById('scoreChart').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'bar', // Loại biểu đồ cột
+            data: {
+                labels: ['Yếu (<4)', 'Trung bình (4-5.4)', 'Trung bình Khá (5.5-6.9)', 'Khá (7-8.4)', 'Giỏi (8.5-10)'],
+                datasets: [{
+                    label: 'Số lượng sinh viên',
+                    data: chartData,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.6)', // Đỏ
+                        'rgba(255, 206, 86, 0.6)', // Vàng
+                        'rgba(54, 162, 235, 0.6)', // Xanh dương
+                        'rgba(75, 192, 192, 0.6)', // Xanh ngọc
+                        'rgba(153, 102, 255, 0.6)' // Tím
+                    ],
+                    borderColor: [
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(153, 102, 255, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false, // Để biểu đồ co giãn theo thẻ div cha
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Biểu đồ phân bố điểm tổng kết',
+                        font: { size: 18 }
+                    },
+                    legend: { display: false } // Ẩn chú thích vì đã có label trục X
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Số sinh viên' },
+                        ticks: { stepSize: 1 } // Chỉ hiện số nguyên (người)
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

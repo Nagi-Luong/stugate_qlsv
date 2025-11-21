@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thống kê GPA - StuGate</title>
+  <link rel="stylesheet" href="/css/dashboard_sv.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    main.content { padding: 20px; background: #fff; }
+    .content-header {
+      background-color: #00695c; color: white; padding: 15px 20px;
+      font-size: 1.1rem; font-weight: 600; margin-bottom: 20px;
+    }
+    
+    /* Bố cục chia đôi: Biểu đồ và Tổng quan */
+    .stats-container {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .chart-box {
+      flex: 1;
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 8px;
+      height: 300px; /* Chiều cao cố định cho biểu đồ */
+      display: flex;
+      justify-content: center;
+    }
+    .summary-box {
+      flex: 1;
+      background-color: #f8f9fa;
+      border: 1px solid #ddd;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    .summary-item {
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+    .summary-item span { font-weight: bold; color: #00695c; }
+    .big-number { font-size: 2.5rem; color: #d32f2f; font-weight: bold; }
+
+    /* Bảng danh sách */
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 0.9rem; }
+    th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+    th { background-color: #f7f7f7; color: #333; font-weight: 600; border-top: 1px solid #ddd; border-bottom: 2px solid #ddd; }
+    tr:hover { background-color: #f1f1f1; }
+    
+    /* Màu sắc xếp loại */
+    .rank-XS { color: #8e44ad; font-weight: bold; }
+    .rank-G { color: #27ae60; font-weight: bold; }
+    .rank-K { color: #2980b9; font-weight: bold; }
+    .rank-TB { color: #f39c12; font-weight: bold; }
+    .rank-Y { color: #c0392b; font-weight: bold; }
+
+  </style>
+</head>
+<body>
+  <header>
+    <img src="/images/logo.png" alt="Logo hệ thống" id="logo_navbar">
+    <h2>STUGATE</h2>
+    <div class="tt">
+      <h4 id="sv_hoTen"><%= user.name %></h4>
+      <form action="/logout" method="get">
+        <button type="submit" id="logout_button">Đăng xuất</button>
+      </form>
+    </div>
+  </header>
+
+  <section>
+    <nav>
+        <ul class="menu">
+          <li><img src="/images/home_icon.png" alt="home_icon"><a href="/ql/trangchu">Trang chủ</a></li>
+          <li><img src="/images/bctk_icon.png" alt="home_icon"><a href="/ql/statisticalReport">Báo cáo thống kê</a></li>
+          <li class="active"><img src="/images/tkgpasv_icon.png" alt="home_icon"><a href="/ql/thongkegpa">Thống kê GPA sinh viên</a></li>
+        </ul>
+    </nav>
+    
+    <main class="content">
+      <div class="content-header" align ="center">Thống kê GPA toàn trường</div>
+
+      <div class="stats-container">
+        <div class="chart-box">
+          <canvas id="gpaChart"></canvas>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-item">Tổng số sinh viên: <span><%= students.length %></span></div>
+          <div class="summary-item">GPA Trung bình toàn trường:</div>
+          <div class="big-number"><%= avgGPA %></div>
+          <hr>
+          <div class="summary-item" style="font-size: 0.9rem; margin-top: 10px;">
+            Xuất sắc: <%= stats.xuatSac %> | Giỏi: <%= stats.gioi %> | Khá: <%= stats.kha %> <br>
+            Trung bình: <%= stats.trungBinh %> | Yếu: <%= stats.yeu %>
+          </div>
+        </div>
+      </div>
+
+      <h3>Danh sách chi tiết</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Mã SV</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>GPA</th>
+            <th>Xếp loại</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (students && students.length > 0) { %>
+            <% students.forEach((sv, index) => { 
+               let gpa = parseFloat(sv.diemGPA);
+               let xepLoai = 'N/A';
+               let cssClass = '';
+               if (!isNaN(gpa)) {
+                 if (gpa >= 3.6) { xepLoai = 'Xuất sắc'; cssClass = 'rank-XS'; }
+                 else if (gpa >= 3.2) { xepLoai = 'Giỏi'; cssClass = 'rank-G'; }
+                 else if (gpa >= 2.5) { xepLoai = 'Khá'; cssClass = 'rank-K'; }
+                 else if (gpa >= 2.0) { xepLoai = 'Trung bình'; cssClass = 'rank-TB'; }
+                 else { xepLoai = 'Yếu'; cssClass = 'rank-Y'; }
+               }
+            %>
+              <tr>
+                <td><%= index + 1 %></td>
+                <td><%= sv.maSV %></td>
+                <td><%= sv.hoTen %></td>
+                <td><%= sv.email %></td>
+                <td><strong><%= !isNaN(gpa) ? gpa.toFixed(2) : 'N/A' %></strong></td>
+                <td class="<%= cssClass %>"><%= xepLoai %></td>
+              </tr>
+            <% }); %>
+          <% } else { %>
+            <tr><td colspan="6" style="text-align: center;">Chưa có dữ liệu sinh viên.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </main>
+  </section>
+
+<script>
+  // Lấy dữ liệu từ EJS và gán vào biến JS một cách an toàn
+  const statsData = {
+    xuatSac: Number('<%= stats.xuatSac %>'),
+    gioi: Number('<%= stats.gioi %>'),
+    kha: Number('<%= stats.kha %>'),
+    trungBinh: Number('<%= stats.trungBinh %>'),
+    yeu: Number('<%= stats.yeu %>')
+  };
+
+  const ctx = document.getElementById('gpaChart').getContext('2d');
+  const gpaChart = new Chart(ctx, {
+      type: 'pie', 
+      data: {
+          labels: ['Xuất sắc', 'Giỏi', 'Khá', 'Trung bình', 'Yếu'],
+          datasets: [{
+              data: [
+                statsData.xuatSac, 
+                statsData.gioi, 
+                statsData.kha, 
+                statsData.trungBinh, 
+                statsData.yeu
+              ],
+              backgroundColor: [
+                  '#8e44ad', // Tím
+                  '#27ae60', // Xanh lá
+                  '#2980b9', // Xanh dương
+                  '#f39c12', // Cam
+                  '#c0392b'  // Đỏ
+              ],
+              borderWidth: 1
+          }]
+      },
+      options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+              legend: { position: 'right' },
+              title: { display: true, text: 'Phân bố học lực' }
+          }
+      }
+  });
+</script>
+</body>
+</html>

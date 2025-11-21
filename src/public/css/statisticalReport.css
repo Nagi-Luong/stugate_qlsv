@@ -23,11 +23,12 @@
   #btnXem {
     padding: 7px 14px;
     border: none;
-    background-color: #3a7bd5;
+    background-color: #00695C;
     color: white;
     font-weight: bold;
     cursor: pointer;
     border-radius: 5px;
+    white-space: nowrap;
   }
   
   .chart-container {

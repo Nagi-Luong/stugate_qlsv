@@ -1,0 +1,55 @@
+/* CSS BỔ SUNG CHO PHẦN NỘI DUNG THỐNG KÊ */
+.content-header {
+    background-color: #00695c;
+    /* Màu xanh giống ảnh mẫu */
+    color: white;
+    padding: 15px 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.stats-container {
+    background-color: white;
+    margin: 20px;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Căn giữa nội dung */
+}
+
+/* Khung chứa biểu đồ */
+.chart-wrapper {
+    width: 80%;
+    /* Chiều rộng biểu đồ */
+    max-width: 800px;
+    height: 400px;
+    background-color: #f9f9f9;
+    /* Màu nền xám nhẹ giống ảnh mẫu */
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 30px;
+}
+
+.stats-info {
+    width: 80%;
+    max-width: 800px;
+    text-align: left;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.stats-info p {
+    margin-bottom: 15px;
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 5px;
+}
+
+.stats-info span {
+    font-weight: bold;
+    color: #00695c;
+    float: right;
+    /* Đẩy số liệu sang phải */
+}

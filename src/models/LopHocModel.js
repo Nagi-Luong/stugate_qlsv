@@ -1,4 +1,3 @@
-
 // File: src/models/LopHocModel.js
 const db = require('../config/db');
 
@@ -14,9 +13,25 @@ async function findClassByID(maLop) {
   return rows;
 }
 
+// Function to get all classes taught by a specific teacher
+async function getClassesByTeacher(teacherId) {
+  const [rows] = await db.query(
+    'SELECT * FROM LopHoc WHERE maGV = ?',
+    [teacherId]
+  );
+  return rows;
+}
 
+async function saveDocument(maLop, tenFile, duongDan, soChuong) {
 
-module.exports = { findByID, findClassByID };
+  const query = `
+    INSERT INTO TaiLieu (maLop, tenFile, duongDan, ngayTaiLen)
+    VALUES (?, ?, ?, NOW())
+  `;
+  
 
+  const [result] = await db.query(query, [maLop, tenFile, duongDan]);
+  return result;
+}
 
-
+module.exports = { findByID, findClassByID, getClassesByTeacher,saveDocument };
