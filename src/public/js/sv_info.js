@@ -207,8 +207,11 @@ inputSdt.addEventListener('input', () => {
 });
 
 // ========== CHANGE PASSWORD BUTTON  ==========
+// ========== CHANGE PASSWORD BUTTON  ==========
 const btnChangePassword = document.getElementById('btn-change-password');
 btnChangePassword.addEventListener('click', () => {
+  // Navigate to the change-password page
+  window.location.href = '/sv/doi-mk';
   // Navigate to the change-password page
   window.location.href = '/sv/doi-mk';
 });

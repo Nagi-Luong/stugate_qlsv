@@ -182,6 +182,8 @@ module.exports = {
   getStudentInfo,
   getChangePassword,
   changePassword,
+  getChangePassword,
+  changePassword,
   viewPassword,
   updateStudentInfo
 };
