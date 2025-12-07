@@ -33,5 +33,54 @@ async function saveDocument(maLop, tenFile, duongDan, soChuong) {
   const [result] = await db.query(query, [maLop, tenFile, duongDan]);
   return result;
 }
+// === CÁC HÀM MỚI CHO QUẢN LÝ ===
 
-module.exports = { findByID, findClassByID, getClassesByTeacher,saveDocument };
+// 1. Lấy tất cả lớp học (kèm tên GV và tên Môn)
+async function getAllClassesFull() {
+    const query = `
+        SELECT lh.*, gv.hoTen as tenGV, mh.tenMH, l.thuTrongTuan, l.tietHoc, l.phongHoc
+        FROM LopHoc lh
+        LEFT JOIN GiangVien gv ON lh.maGV = gv.maGV
+        JOIN MonHoc mh ON lh.maMH = mh.maMH
+        LEFT JOIN LichHoc l ON lh.maLichHoc = l.maLichHoc
+        ORDER BY lh.maLop
+    `;
+    const [rows] = await db.query(query);
+    return rows;
+}
+
+// 2. Thêm lớp học mới
+async function createClass(data) {
+    const query = `
+        INSERT INTO LopHoc (maLop, tenLop, hocKy, maGV, maLichHoc, maMH)
+        VALUES (?, ?, ?, ?, ?, ?)
+    `;
+    await db.query(query, [data.maLop, data.tenLop, data.hocKy, data.maGV, data.maLichHoc, data.maMH]);
+}
+
+// 3. Xóa lớp học
+async function deleteClass(maLop) {
+    await db.query('DELETE FROM LopHoc WHERE maLop = ?', [maLop]);
+}
+
+// 4. Gán (Cập nhật) Giảng viên cho lớp
+async function updateLecturer(maLop, maGV) {
+    await db.query('UPDATE LopHoc SET maGV = ? WHERE maLop = ?', [maGV, maLop]);
+}
+
+// 5. Thêm Sinh viên vào lớp (Gán sinh viên)
+async function addStudentToClass(maSV, maLop) {
+    // Kiểm tra xem đã tồn tại chưa để tránh lỗi trùng lặp
+    const checkQuery = 'SELECT * FROM DangKyHoc WHERE maSV = ? AND maLop = ?';
+    const [existing] = await db.query(checkQuery, [maSV, maLop]);
+    
+    if (existing.length > 0) return; // Đã tồn tại thì bỏ qua
+
+    const query = 'INSERT INTO DangKyHoc (maSV, maLop) VALUES (?, ?)';
+    await db.query(query, [maSV, maLop]);
+}
+module.exports = { findByID, findClassByID, getClassesByTeacher,saveDocument,getAllClassesFull,
+    createClass,
+    deleteClass,
+    updateLecturer,
+    addStudentToClass };

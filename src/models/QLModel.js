@@ -62,5 +62,26 @@ async function getAllStudentsGPA() {
   const [rows] = await db.query(query);
   return rows;
 }
+// ... (code cũ giữ nguyên)
 
-module.exports = {findByID, getAllHocKy, getAllMonHoc, getFinalScoresBySubjectAndSemester,getAllStudentsGPA };
+// Lấy danh sách Giảng viên (cho dropdown)
+async function getAllLecturers() {
+    const [rows] = await db.query('SELECT maGV, hoTen FROM GiangVien');
+    return rows;
+}
+
+// Lấy danh sách Môn học (cho dropdown)
+async function getAllSubjects() {
+    const [rows] = await db.query('SELECT maMH, tenMH FROM MonHoc');
+    return rows;
+}
+
+// Lấy danh sách Lịch học (cho dropdown)
+async function getAllSchedules() {
+    const [rows] = await db.query('SELECT * FROM LichHoc');
+    return rows;
+}
+module.exports = {findByID, getAllHocKy, getAllMonHoc, getFinalScoresBySubjectAndSemester,getAllStudentsGPA,getAllLecturers, // Mới
+    getAllSubjects,  // Mới
+    getAllSchedules  // Mới
+};

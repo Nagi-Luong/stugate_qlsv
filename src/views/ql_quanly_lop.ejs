@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Quản lý Lớp học - StuGate</title>
+  <link rel="stylesheet" href="/css/dashboard_sv.css">
+  <style>
+    main.content { padding: 20px; background: #fff; }
+    .content-header {
+      background-color: #00695c; color: white; padding: 15px 20px;
+      font-size: 1.1rem; font-weight: 600; margin-bottom: 20px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    
+    /* Bảng */
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 10px; }
+    th, td { padding: 10px; text-align: left; border: 1px solid #ddd; }
+    th { background-color: #f7f7f7; font-weight: 600; }
+    
+    /* Form Container */
+    .form-section {
+      background: #f9f9f9; padding: 20px; border: 1px solid #ddd; border-radius: 8px;
+      margin-bottom: 30px; display: none; /* Ẩn mặc định */
+    }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+    .form-group input, .form-group select { 
+      width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; 
+    }
+    
+    /* Buttons */
+    .btn { padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer; color: white; }
+    .btn-add { background-color: #28a745; }
+    .btn-del { background-color: #dc3545; }
+    .btn-edit { background-color: #ffc107; color: #333; }
+    .btn-small { padding: 5px 10px; font-size: 0.8rem; }
+    
+    .action-group { display: flex; gap: 5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="/images/logo.png" alt="Logo" id="logo_navbar">
+    <h2>STUGATE</h2>
+    <div class="tt">
+      <h4 id="sv_hoTen"><%= quanLy.hoTen %></h4>
+      <form action="/logout" method="get">
+        <button type="submit" id="logout_button">Đăng xuất</button>
+      </form>
+    </div>
+  </header>
+
+  <section>
+    <nav>
+        <ul class="menu">
+          <li><img src="/images/home_icon.png" alt="icon"><a href="/ql/trangchu">Trang chủ</a></li>
+          <li><img src="/images/bctk_icon.png" alt="icon"><a href="#">Báo cáo thống kê</a></li>
+          <li><img src="/images/tkgpasv_icon.png" alt="icon"><a href="/ql/thongke/gpa">Thống kê GPA</a></li>
+          <li class="active"><img src="/images/dslh_icon.png" alt="icon"><a href="/ql/quanly-lop">Quản lý Lớp học</a></li>
+        </ul>
+    </nav>
+    
+    <main class="content">
+      <div class="content-header">
+        <span>Danh sách lớp học</span>
+        <button class="btn btn-add" onclick="toggleForm('addForm')">+ Thêm lớp mới</button>
+      </div>
+
+      <div id="addForm" class="form-section">
+        <h3>Thêm lớp học mới</h3>
+        <form action="/ql/them-lop" method="POST">
+          <div class="form-group">
+            <label>Mã Lớp (VD: CLASS03):</label>
+            <input type="text" name="maLop" required>
+          </div>
+          <div class="form-group">
+            <label>Tên Lớp:</label>
+            <input type="text" name="tenLop" required>
+          </div>
+          <div class="form-group">
+            <label>Học kỳ:</label>
+            <input type="text" name="hocKy" placeholder="VD: HK1-2025" required>
+          </div>
+          <div class="form-group">
+            <label>Môn học:</label>
+            <select name="maMH" required>
+              <% subjects.forEach(mh => { %>
+                <option value="<%= mh.maMH %>"><%= mh.tenMH %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Giảng viên:</label>
+            <select name="maGV" required>
+              <% lecturers.forEach(gv => { %>
+                <option value="<%= gv.maGV %>"><%= gv.hoTen %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Lịch học:</label>
+            <select name="maLichHoc" required>
+              <% schedules.forEach(l => { %>
+                <option value="<%= l.maLichHoc %>">Thứ <%= l.thuTrongTuan %> (Tiết <%= l.tietHoc %>)</option>
+              <% }) %>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-add">Lưu Lớp Học</button>
+          <button type="button" class="btn btn-del" onclick="toggleForm('addForm')">Hủy</button>
+        </form>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Mã lớp</th>
+            <th>Tên lớp</th>
+            <th>Môn học</th>
+            <th>Giảng viên</th>
+            <th>Lịch học</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% classes.forEach(lop => { %>
+            <tr>
+              <td><%= lop.maLop %></td>
+              <td><%= lop.tenLop %></td>
+              <td><%= lop.tenMH %></td>
+              <td><%= lop.tenGV || 'Chưa gán' %></td>
+              <td>Thứ <%= lop.thuTrongTuan %> (Phòng <%= lop.phongHoc %>)</td>
+              <td>
+                <div class="action-group">
+                  <form action="/ql/them-sv" method="POST" style="display:inline-block;">
+                    <input type="hidden" name="maLop" value="<%= lop.maLop %>">
+                    <input type="text" name="maSV" placeholder="Mã SV" style="width: 60px; padding: 2px;" required>
+                    <button type="submit" class="btn btn-add btn-small">Thêm SV</button>
+                  </form>
+
+                  <form action="/ql/gan-gv" method="POST" style="display:inline-block;">
+                    <input type="hidden" name="maLop" value="<%= lop.maLop %>">
+                    <select name="maGV" style="width: 100px; padding: 2px;" onchange="this.form.submit()">
+                      <option value="" disabled selected>Đổi GV</option>
+                      <% lecturers.forEach(gv => { %>
+                        <option value="<%= gv.maGV %>"><%= gv.hoTen %></option>
+                      <% }) %>
+                    </select>
+                  </form>
+
+                  <form action="/ql/xoa-lop/<%= lop.maLop %>" method="POST" onsubmit="return confirm('Bạn chắc chắn muốn xóa lớp này?');">
+                    <button type="submit" class="btn btn-del btn-small">Xóa</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </main>
+  </section>
+
+  <script>
+    function toggleForm(id) {
+      const form = document.getElementById(id);
+      form.style.display = form.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+</body>
+</html>
