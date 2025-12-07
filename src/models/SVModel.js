@@ -207,8 +207,39 @@ async function getStudentsInClass(maLop) {
   const [rows] = await db.query(query, [maLop]);
   return rows;
 }
+// HÀM MỚI: Lấy danh sách lớp kèm tên GV và mã môn (Sử dụng cho /sv/danhsachlophoc)
+async function getStudentClassDetails(maSV) {
+  const query = `
+    SELECT
+      lophoc.maLop,
+      lophoc.tenLop,
+      lophoc.hocKy,
+      monhoc.maMH AS maMon,  
+      gv.hoTen AS tenGV      
+    FROM DangKyHoc dkh
+    JOIN LopHoc lophoc ON dkh.maLop = lophoc.maLop
+    JOIN MonHoc monhoc ON lophoc.maMH = monhoc.maMH
+    JOIN GiangVien gv ON lophoc.maGV = gv.maGV
+    WHERE dkh.maSV = ?
+    ORDER BY lophoc.hocKy, lophoc.maLop
+  `;
+  const [rows] = await db.query(query, [maSV]);
+  return rows;
+}
 
 
 
-
-module.exports = { findByID, getTimetable, updateInfo, verifyPassword,getDiem,getDocumentsForClass,getEnrolledClasses,getNotifications,changePassword,getStudentsInClass};
+// Cập nhật module.exports
+module.exports = { 
+    findByID, 
+    getTimetable, 
+    updateInfo, 
+    verifyPassword,
+    getDiem,
+    getDocumentsForClass,
+    getEnrolledClasses,
+    getNotifications,
+    changePassword,
+    getStudentsInClass,
+    getStudentClassDetails // <<< THÊM VÀO
+};
